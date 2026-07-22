@@ -1,0 +1,77 @@
+syntax = "proto3";
+
+package marketfeed.v1;
+
+// Internal market data plane. The feed engine owns simulation + fanout;
+// downstream consumers (web, research jobs) pull snapshots or subscribe.
+service MarketFeed {
+  // Point-in-time snapshot of engine stats and full books.
+  rpc GetSnapshot(SnapshotRequest) returns (Snapshot);
+  // Server-streaming firehose of ticks (books + trades interleaved).
+  rpc StreamTicks(StreamRequest) returns (stream Tick);
+}
+
+message SnapshotRequest {
+  // Empty means "all symbols".
+  repeated string symbols = 1;
+}
+
+message StreamRequest {
+  repeated string symbols = 1;
+}
+
+message Level {
+  double price = 1;
+  double size = 2;
+}
+
+message Book {
+  string symbol = 1;
+  int64 ts_ms = 2;
+  repeated Level bids = 3; // best first
+  repeated Level asks = 4; // best first
+}
+
+message Trade {
+  string symbol = 1;
+  int64 ts_ms = 2;
+  double price = 3;
+  double size = 4;
+  string side = 5; // "buy" | "sell" (aggressor)
+}
+
+message SymbolStats {
+  string symbol = 1;
+  double mid = 2;
+  double spread = 3;
+  double imbalance = 4;    // [-1, 1] top-of-book size imbalance
+  double realized_vol = 5; // EWMA realized vol, annualized %
+  double ofi = 6;          // order-flow-imbalance alpha signal [-1, 1]
+  double last_price = 7;
+  double change_pct = 8;   // since engine boot
+  int64 trade_count = 9;
+  double volume = 10;
+}
+
+message EngineStats {
+  int64 ts_ms = 1;
+  double msgs_per_sec = 2;
+  double trades_per_sec = 3;
+  double tick_to_quote_p50_us = 4;
+  double tick_to_quote_p99_us = 5;
+  int64 uptime_sec = 6;
+  repeated SymbolStats symbols = 7;
+}
+
+message Snapshot {
+  EngineStats stats = 1;
+  repeated Book books = 2;
+}
+
+message Tick {
+  oneof payload {
+    Book book = 1;
+    Trade trade = 2;
+    EngineStats stats = 3;
+  }
+}

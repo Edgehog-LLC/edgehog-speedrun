@@ -1,0 +1,77 @@
+name: quill
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: quill
+      POSTGRES_PASSWORD: quill
+      POSTGRES_DB: quill
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quill -d quill"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  feed:
+    build:
+      context: .
+      dockerfile: feed/Dockerfile
+    environment:
+      REDIS_URL: redis://redis:6379
+      FEED_WS_PORT: 4001
+      FEED_GRPC_PORT: 50051
+      PROTO_PATH: /app/proto/marketfeed.proto
+    ports:
+      - "50051:50051" # gRPC MarketFeed service
+    volumes:
+      - ./feed:/app/feed
+      - feed_node_modules:/app/feed/node_modules
+      - ./proto:/app/proto:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    environment:
+      DATABASE_URL: postgres://quill:quill@localhost:5432/quill
+      REDIS_URL: redis://redis:6379
+      FEED_GRPC_URL: feed:50051
+      PROTO_PATH: /app/proto/marketfeed.proto
+      NEXT_PUBLIC_FEED_WS_URL: ${NEXT_PUBLIC_FEED_WS_URL:-ws://localhost:4001/ws}
+      BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:3000}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?missing — copy .env.example to .env}
+      SEED_ROWS: ${SEED_ROWS:-1200000}
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./web:/app/web
+      - web_node_modules:/app/web/node_modules
+      - web_next:/app/web/.next
+      - ./proto:/app/proto:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      feed:
+        condition: service_started
+
+volumes:
+  pgdata:
+  feed_node_modules:
+  web_node_modules:
+  web_next:

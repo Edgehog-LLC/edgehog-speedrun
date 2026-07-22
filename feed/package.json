@@ -1,0 +1,27 @@
+{
+  "name": "@edgehog/feed",
+  "version": "1.4.2",
+  "private": true,
+  "description": "Quill feed engine: market simulation, Redis fanout, gRPC + WebSocket data plane",
+  "type": "module",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.4",
+    "@grpc/proto-loader": "^0.8.1",
+    "ioredis": "^5.11.1",
+    "tsx": "^4.20.0",
+    "ws": "^8.21.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "@types/ws": "^8.18.1",
+    "typescript": "^5.8.0"
+  }
+}

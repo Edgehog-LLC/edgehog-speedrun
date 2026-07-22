@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #04080a;
+  --color-abyss: #070d11;
+  --color-panel: #0b1216;
+  --color-edge: #16222a;
+  --color-edge-bright: #24363f;
+  --color-quill: #36f8a5;
+  --color-quill-deep: #0f3d29;
+  --color-ember: #ff5d6c;
+  --color-ember-deep: #47141c;
+  --color-amber: #ffb454;
+  --color-ice: #7dd3fc;
+  --color-ink: #e8f4ee;
+  --color-fog: #8fa89d;
+  --color-mist: #51665d;
+
+  --font-display: var(--font-space-grotesk), "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SF Mono", monospace;
+}
+
+html {
+  background: var(--color-void);
+  color-scheme: dark;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 75% -10%, rgba(54, 248, 165, 0.06), transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, rgba(125, 211, 252, 0.05), transparent 55%),
+    var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  min-height: 100dvh;
+}
+
+::selection {
+  background: rgba(54, 248, 165, 0.28);
+}
+
+/* ------------------------------------------------------------------ */
+/* Signature animations                                                */
+/* ------------------------------------------------------------------ */
+
+/* EdgehogLogo periodic wink */
+@keyframes logo-wink {
+  0%, 95%, 100% { transform: scaleY(1); }
+  97.5% { transform: scaleY(0.1); }
+}
+.animate-logo-wink {
+  animation: logo-wink 10s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+@keyframes tape-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-tape-in {
+  animation: tape-in 180ms ease-out;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+@keyframes gradient-x {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.animate-gradient-x {
+  background-size: 200% 200%;
+  animation: gradient-x 7s ease infinite;
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+/* ------------------------------------------------------------------ */
+/* Chrome                                                              */
+/* ------------------------------------------------------------------ */
+
+.panel {
+  background: linear-gradient(180deg, rgba(22, 34, 42, 0.35), rgba(11, 18, 22, 0.9));
+  border: 1px solid var(--color-edge);
+  border-radius: 0.5rem;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(54, 248, 165, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(54, 248, 165, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 30%, black 30%, transparent 75%);
+}
+
+.text-glow {
+  text-shadow: 0 0 24px rgba(54, 248, 165, 0.45);
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-edge-bright) transparent;
+}

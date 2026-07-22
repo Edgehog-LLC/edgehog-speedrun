@@ -1,0 +1,42 @@
+{
+  "name": "@edgehog/quill-web",
+  "version": "1.4.2",
+  "private": true,
+  "description": "Quill — Edgehog's market microstructure observatory",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "next dev -H 0.0.0.0 -p 3000",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0 -p 3000",
+    "typecheck": "tsc --noEmit",
+    "db:push": "drizzle-kit push --force",
+    "db:seed": "tsx scripts/seed.ts",
+    "db:wait": "node scripts/wait-for-db.mjs"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.4",
+    "@grpc/proto-loader": "^0.8.1",
+    "better-auth": "^1.6.24",
+    "drizzle-orm": "^0.45.2",
+    "ioredis": "^5.11.1",
+    "next": "16.2.11",
+    "pg": "^8.16.0",
+    "pg-copy-streams": "^7.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.15.0",
+    "@types/pg": "^8.15.0",
+    "@types/pg-copy-streams": "^1.2.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "drizzle-kit": "^0.31.10",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.8.0"
+  }
+}
